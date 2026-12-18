@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فصلنامه علمی حسابداری</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --primary: #14532d;
+      --primary-light: #e8f3ec;
+      --text: #1f2937;
+      --muted: #5b6670;
+      --border: #dce4de;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, "Vazirmatn", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f3d21, #1b6b3a);
+      color: #fff;
+      padding: 28px 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.65rem;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    .btn {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      background: var(--primary-light);
+    }
+
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-list {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 12px 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .nav-list a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+      font-size: 0.95rem;
+    }
+
+    .nav-list a:hover {
+      color: var(--primary);
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      margin: 24px auto 40px;
+    }
+
+    @media (max-width: 780px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    h2, h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 12px;
+    }
+
+    .article-item {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .article-item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    .status-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      background: #f8faf9;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .copy-msg {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--primary);
+      min-height: 22px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      padding: 24px 16px 36px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1>فصلنامه علمی حسابداری</h1>
+          <p>گزارش‌ها، تحلیل‌های مالی، استانداردها و یادداشت‌های پژوهشی</p>
+        </div>
+        <button class="btn" id="copyLinkBtn" type="button">کپی لینک نشریه</button>
+      </div>
+      <div class="copy-msg" id="copyMsg" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <nav aria-label="منوی اصلی">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a href="#featured">مقاله ویژه</a></li>
+        <li><a href="#articles">فهرست مقالات</a></li>
+        <li><a href="#editorial">هیئت تحریریه</a></li>
+        <li><a href="#about">درباره نشریه</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section>
+      <article class="card" id="featured">
+        <span class="badge">شماره نخست</span>
+        <h2>تحلیل صورت‌های مالی و کیفیت سود در شرکت‌های بورسی</h2>
+        <div class="meta">نویسنده: هیئت تحریریه | موضوع: حسابداری مالی</div>
+        <p>
+          در این یادداشت، چارچوب بررسی اقلام تعهدی، جریان‌های نقدی عملیاتی و نسبت‌های
+          نقدینگی به زبان ساده و کاربردی مرور می‌شود تا پژوهشگران و دانشجویان بتوانند
+          تصویر دقیق‌تری از پایداری سود به دست آورند.
+        </p>
+      </article>
+
+      <article class="card" id="articles">
+        <h2>مقالات منتشرشده و در حال تدوین</h2>
+
+        <div class="article-item">
+          <h3>۱. اصول گزارشگری مالی و تطابق با استانداردها</h3>
+          <div class="meta">وضعیت: منتشرشده در صفحه اصلی</div>
+          <p>مروری بر مفاهیم بنیادی شناسایی درآمد، افشای یادداشت‌ها و شفافیت اطلاعات.</p>
+        </div>
+
+        <div class="article-item">
+          <h3>۲. مدیریت سرمایه در گردش و چرخه تبدیل وجه نقد</h3>
+          <div class="meta">وضعیت: به‌زودی</div>
+          <div class="status-note">
+            فایل مستقل این مقاله هنوز به پوشه <code>articles/</code> اضافه نشده است؛
+            به محض آماده‌سازی، لینک اختصاصی آن جایگزین این بخش می‌شود.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <aside>
+      <div class="card" id="editorial">
+        <h3>هیئت تحریریه</h3>
+        <p>سردبیر: علیرضا صابری</p>
+        <p class="meta">حوزه‌ها: حسابداری مالی، حسابرسی، تحلیل مالی</p>
+      </div>
+
+      <div class="card" id="about">
+        <h3>درباره نشریه</h3>
+        <p>
+          این نشریه به صورت متن‌باز و مستقیم از طریق GitHub Pages منتشر می‌شود.
+        </p>
+        <p class="meta" id="siteUrlText">
+          نشانی رسمی: https://alirezasaberim12p-source.github.io/Accounting-journal-/
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    فصلنامه علمی حسابداری — منتشرشده با GitHub Pages
+  </footer>
+
+  <script>
+    (function () {
+      const journalUrl = "https://alirezasaberim12p-source.github.io/Accounting-journal-/";
+      const btn = document.getElementById("copyLinkBtn");
+      const msg = document.getElementById("copyMsg");
+
+      btn.addEventListener("click", async function () {
+        try {
+          await navigator.clipboard.writeText(journalUrl);
+          msg.textContent = "لینک نشریه کپی شد.";
+        } catch (e) {
+          msg.textContent = "آدرس: " + journalUrl;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
